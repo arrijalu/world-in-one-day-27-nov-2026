@@ -328,10 +328,36 @@ def check(rep):
     ok(rep["hasDate"], "giant date string missing")
     ok("40 STORIES" in rep["mastCount"], "masthead does not say 40 STORIES")
 
-    # type sizes
+    # type sizes: HTML text and every painted SVG/caption text
     for t in rep["texts"]:
         if t["fs"] < 8:
             fails.append("type below 8px: %s %.1fpx" % (t["role"], t["fs"]))
+    for t in rep["painted"]:
+        if t["fs"] < 7.5:
+            fails.append("painted type below 7.5px: %s %.1fpx %r"
+                         % (t["role"], t["fs"], t["text"]))
+
+    # painted text geometry: inside the safe canvas and no real collisions
+    for t in rep["painted"]:
+        if t["x"] < 0 or t["y"] < 0 or t["x"] + t["w"] > 1018 \
+                or t["y"] + t["h"] > 1018:
+            fails.append("painted text out of canvas: %s %r %r"
+                         % (t["role"], t["text"],
+                            (t["x"], t["y"], t["w"], t["h"])))
+        if "sx" in t and (t["x"] < t["sx"] - 0.5 or t["y"] < t["sy"] - 0.5
+                          or t["x"] + t["w"] > t["sx"] + t["sw"] + 0.5
+                          or t["y"] + t["h"] > t["sy"] + t["sh"] + 0.5):
+            fails.append("painted text outside scene: %s %r"
+                         % (t["role"], t["text"]))
+    pt = [t for t in rep["painted"] if t["w"] > 0 and t["h"] > 0]
+    for i in range(len(pt)):
+        for j in range(i + 1, len(pt)):
+            a, b = pt[i], pt[j]
+            ox = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
+            oy = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+            if ox > 1 and oy > 1:
+                fails.append("painted text overlap %s/%s (%.1fx%.1f)"
+                             % (a["role"], b["role"], ox, oy))
 
     # text rect overlap (both axes > 1px), ignoring nesting by containment
     ts = [t for t in rep["texts"] if t["w"] > 0 and t["h"] > 0]

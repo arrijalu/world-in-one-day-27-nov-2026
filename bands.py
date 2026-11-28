@@ -71,10 +71,10 @@ def scene_ny(w=414, h=74):
     ticks = []
     for i, t in enumerate(["DOW +1.18", "S&P +1.60", "NDQ +2.31"]):
         ticks.append(
-            f'<rect x="{138+i*90}" y="4" width="86" height="11" fill="{DEEP}" '
+            f'<rect x="{138+i*90}" y="3" width="86" height="14" fill="{DEEP}" '
             f'stroke="{GOLD}" stroke-width="0.6"/>'
-            f'<text x="{181+i*90}" y="12.3" text-anchor="middle" '
-            f'font-family="DejaVu Sans Mono,monospace" font-size="6.8" '
+            f'<text x="{181+i*90}" y="13.6" text-anchor="middle" '
+            f'font-family="DejaVu Sans Mono,monospace" font-size="8" '
             f'fill="{GOLD}">{t}</text>')
     # exchange facade, left
     facade = (
@@ -141,8 +141,8 @@ def scene_gulf(w=245, h=74):
     <rect x="213" y="70" width="4" height="8" fill="#1a2c46"/>
     <line x1="215" y1="70" x2="215" y2="63" stroke="#2c4467" stroke-width="0.9"/>
   </g>
-  <text x="6" y="10" font-family="DejaVu Sans Mono,monospace" font-size="6.4"
-        fill="{GOLD}" letter-spacing="0.5">M/V PACIFIC ARCHER</text>
+  <text x="6" y="33" font-family="DejaVu Sans Mono,monospace" font-size="8"
+        fill="{GOLD}" letter-spacing="0">M/V PACIFIC ARCHER</text>
 </svg>"""
 
 
@@ -172,10 +172,10 @@ def scene_nz(w=245, h=74):
   <path d="M6 {DH-6} A {r+9} {r+9} 0 0 1 {DW-6} {DH-6}" fill="none"
         stroke="#1e2f4a" stroke-width="0.7"/>
   {''.join(dots)}
-  <text x="6" y="10" font-family="DejaVu Sans Mono,monospace"
-        font-size="6.4" fill="{GOLD}" letter-spacing="0.4">65 OF 130 &middot; 66 NEEDED</text>
-  <text x="{DW-6}" y="10" text-anchor="end" font-family="DejaVu Sans Mono,monospace"
-        font-size="6.4" fill="{ROSE}" letter-spacing="0.4">ONE SEAT SHORT</text>
+  <text x="6" y="33" font-family="DejaVu Sans Mono,monospace"
+        font-size="8" fill="{GOLD}" letter-spacing="0">65 / 130 &middot; NEED 66</text>
+  <text x="{DW-6}" y="33" text-anchor="end" font-family="DejaVu Sans Mono,monospace"
+        font-size="8" fill="{ROSE}" letter-spacing="0">ONE SEAT SHORT</text>
 </svg>"""
 
 
@@ -399,6 +399,41 @@ MEASURE_JS = r"""
                       x: rec.x, y: rec.y, w: rec.w, h: rec.h});
     }
   }
+  // Painted text: tight Range rects for SVG <text> and the HTML captions.
+  out.painted = [];
+  function addPainted(el, role, fs, box) {
+    var rg = document.createRange();
+    rg.selectNodeContents(el);
+    var rects = Array.prototype.slice.call(rg.getClientRects());
+    if (!rects.length) rects = [el.getBoundingClientRect()];
+    for (var k = 0; k < rects.length; k++) {
+      var rr = rects[k];
+      var rec = {role: role,
+                 text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+                 fs: fs, x: +rr.x.toFixed(1), y: +rr.y.toFixed(1),
+                 w: +rr.width.toFixed(1), h: +rr.height.toFixed(1)};
+      if (box) {
+        rec.sx = +box.x.toFixed(1); rec.sy = +box.y.toFixed(1);
+        rec.sw = +box.width.toFixed(1); rec.sh = +box.height.toFixed(1);
+      }
+      out.painted.push(rec);
+    }
+  }
+  var svgs = Array.prototype.slice.call(document.querySelectorAll('svg text'));
+  for (var si = 0; si < svgs.length; si++) {
+    var st = svgs[si];
+    var owner = st.closest('svg');
+    addPainted(st, 'svg:' + (si + 1) + ':' +
+               (owner ? (owner.getAttribute('data-role') || 'scene') : 'scene'),
+               parseFloat(getComputedStyle(st).fontSize),
+               owner ? owner.getBoundingClientRect() : null);
+  }
+  var caps = Array.prototype.slice
+    .call(document.querySelectorAll('[data-role^="lead-place-"]'));
+  for (var ci = 0; ci < caps.length; ci++) {
+    addPainted(caps[ci], caps[ci].getAttribute('data-role') + ':caption',
+               parseFloat(getComputedStyle(caps[ci]).fontSize), null);
+  }
   var doc = document.documentElement;
   var pg = document.getElementById('page').getBoundingClientRect();
   out.page = {w: Math.round(pg.width), h: Math.round(pg.height),
@@ -449,7 +484,7 @@ html, body {{ margin: 0; padding: 0; background: {GROUND}; }}
 #date {{ position: absolute; left: 84px; top: 84px; width: 920px;
         height: 170px; }}
 .date-giant {{ font-family: "DejaVu Serif", serif; font-weight: bold;
-              font-size: 72px; line-height: 1.04; color: {TEXT};
+              font-size: 74px; line-height: 1.04; color: {TEXT};
               letter-spacing: -1.4px; padding-bottom: 5px; }}
 .date-sub {{ font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
             letter-spacing: 1.6px; color: {GOLD}; margin-top: 3px; }}
