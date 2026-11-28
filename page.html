@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The World in One Day - 27 November 2026</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0d1526; }
+#page { position: relative; width: 1024px; height: 1024px; overflow: hidden;
+        background: #0d1526; color: #f4ecdc;
+        font-family: "DejaVu Serif", Georgia, serif; }
+#layout-report { position: absolute; left: 0; top: 0; width: 1px; height: 1px;
+                 overflow: hidden; font-size: 1px; color: transparent; }
+
+/* masthead */
+#mast { position: absolute; left: 84px; top: 8px; width: 920px; }
+.mast-title { font-family: "DejaVu Serif", serif; font-weight: bold;
+              font-size: 44px; line-height: 1.08; letter-spacing: 1.5px;
+              color: #f4ecdc; }
+.mast-rule { height: 2px; background: #d8a94a; margin-top: 5px; }
+.mast-meta { display: flex; align-items: center; justify-content: space-between;
+              gap: 8px; margin-top: 4px; }
+.mast-strap { font-family: "DejaVu Sans Mono", monospace; font-size: 9px;
+              letter-spacing: 1.2px; color: #d8a94a; white-space: nowrap; }
+.chips { display: flex; gap: 4px; flex-wrap: nowrap; }
+.rg { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+      letter-spacing: 0.4px; color: #f4ecdc; background: #16213a;
+      border: 1px solid #2a3d5e; padding: 1px 4px; white-space: nowrap; }
+.rg b { color: #d8a94a; margin-right: 3px; }
+
+/* date */
+#date { position: absolute; left: 84px; top: 84px; width: 920px;
+        height: 170px; }
+.date-giant { font-family: "DejaVu Serif", serif; font-weight: bold;
+              font-size: 72px; line-height: 1.04; color: #f4ecdc;
+              letter-spacing: -1.4px; padding-bottom: 5px; }
+.date-sub { font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
+            letter-spacing: 1.6px; color: #d8a94a; margin-top: 3px; }
+
+/* rail */
+#rail { position: absolute; left: 8px; top: 96px; width: 68px;
+        border-right: 1px solid #d8a94a; padding-right: 6px; }
+.rail-title { font-family: "DejaVu Sans Mono", monospace; font-size: 9px;
+              letter-spacing: 1px; color: #d8a94a; }
+.rail-line { height: 1px; background: #d8a94a; margin: 3px 0 6px; }
+.rail-item { margin-bottom: 12px; }
+.rail-t { font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
+          color: #d8a94a; }
+.rail-d { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+          line-height: 1.25; color: #f4ecdc; }
+
+/* leads */
+#leads { position: absolute; left: 84px; top: 250px; width: 920px;
+         display: flex; gap: 8px; height: 186px; }
+.lead { background: #16213a; border-top: 2px solid #d8a94a;
+        padding: 5px 7px 6px; overflow: hidden; }
+.lead.wide { width: 418px; }
+.lead:not(.wide) { width: 247px; }
+.lead-head { display: flex; align-items: center; gap: 5px; }
+.lead-num { font-family: "DejaVu Sans Mono", monospace; font-size: 15px;
+            font-weight: bold; color: #0d1526; background: #d8a94a;
+            padding: 0 4px; }
+.lead-region { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+               letter-spacing: 0.8px; color: #d8a94a; }
+.lead-place { font-family: "DejaVu Sans", sans-serif; font-size: 9px;
+              letter-spacing: 1px; color: #f4ecdc; margin-top: 2px; }
+.lead-scene { margin: 3px 0; }
+.lead-headline { font-size: 14px; line-height: 1.08; margin: 0 0 3px;
+                 color: #f4ecdc; }
+.lead-dek { font-family: "DejaVu Sans", sans-serif; font-size: 9px;
+            line-height: 1.16; margin: 0; color: #d7cfc0; }
+
+/* chips */
+.chip-day { font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
+            letter-spacing: 0.4px; color: #d8a94a; border: 1px solid #d8a94a;
+            padding: 0 3px; white-space: nowrap; }
+.chip-thu { color: #e0655d; border-color: #e0655d; }
+
+/* numbers + grid */
+#numbers { position: absolute; left: 84px; top: 440px; width: 168px;
+           background: #16213a; border: 1px solid #d8a94a; padding: 6px 8px; }
+.np-title { font-family: "DejaVu Serif", serif; font-weight: bold;
+            font-size: 15px; line-height: 1.05; color: #d8a94a;
+            letter-spacing: 1px; }
+.np-rule { height: 1px; background: #d8a94a; margin: 5px 0 6px; }
+.stat { margin-bottom: 6px; }
+.stat-v { font-family: "DejaVu Serif", serif; font-weight: bold;
+          font-size: 17px; line-height: 1; color: #f4ecdc; }
+.stat-c { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+          line-height: 1.2; color: #d8a94a; }
+
+#grid { position: absolute; left: 260px; top: 440px; width: 744px;
+        height: 306px; display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr); gap: 5px; }
+.tile { background: #111c30; border-left: 2px solid #d8a94a;
+        padding: 3px 5px 4px; overflow: hidden; }
+.tile-top { display: flex; align-items: center; gap: 4px; }
+.tile-num { font-family: "DejaVu Sans Mono", monospace; font-size: 10px;
+            font-weight: bold; color: #0d1526; background: #d8a94a;
+            padding: 0 3px; line-height: 1.3; }
+.tile-place { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+              letter-spacing: 0.9px; color: #d8a94a; margin-top: 1px; }
+.tile-h { font-size: 11px; line-height: 1.05; margin: 1px 0 1px;
+          color: #f4ecdc; }
+.tile-d { font-family: "DejaVu Sans", sans-serif; font-size: 9px;
+          line-height: 1.14; margin: 0; color: #cbc3b4; }
+
+/* lower band: map + briefs */
+#mapwrap { position: absolute; left: 84px; top: 750px; width: 300px; }
+.sec-head { font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
+            letter-spacing: 1px; color: #d8a94a;
+            border-bottom: 1px solid #d8a94a; padding-bottom: 2px;
+            margin-bottom: 4px; }
+#briefs { position: absolute; left: 394px; top: 750px; width: 610px; }
+.briefs-cols { column-count: 3; column-gap: 9px; column-rule: 1px solid #22334f;
+               column-fill: balance; }
+.brief { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+         line-height: 1.02; margin-bottom: 1px; break-inside: avoid;
+         color: #d7cfc0; }
+.b-num { font-family: "DejaVu Sans Mono", monospace; font-size: 8px;
+         font-weight: bold; color: #d8a94a; margin-right: 2px; }
+.b-place { font-weight: bold; color: #f4ecdc; letter-spacing: 0.3px; }
+.brief .chip-day { font-size: 8px; }
+
+/* date check */
+#datecheck { position: absolute; left: 84px; top: 950px; width: 920px;
+             border: 1px solid #e0655d; padding: 3px 8px 4px; }
+.dc-head { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5px;
+           letter-spacing: 1.1px; color: #e0655d; margin-bottom: 2px; }
+.dc-body { column-count: 2; column-gap: 14px; }
+.dc-row { font-family: "DejaVu Sans", sans-serif; font-size: 8px;
+          line-height: 1.18; margin-bottom: 1px; break-inside: avoid;
+          color: #d7cfc0; }
+.dc-x { color: #e0655d; margin-right: 3px; }
+.dc-t { color: #f4ecdc; }
+.dc-d { color: #d8a94a; font-weight: bold; margin-left: 3px; }
+
+.scene { display: block; width: 100%; height: auto; }
+</style></head>
+<body><div id="page">
+<header id="mast" data-role="masthead">
+  <div class="mast-title" data-role="mast-title">THE WORLD IN ONE DAY</div>
+  <div class="mast-rule" data-role="mast-rule"></div>
+  <div class="mast-meta">
+    <div class="mast-strap" data-role="mast-strap">40 STORIES &middot; 7 REGIONS &middot; ONE DAY &mdash; 27 NOVEMBER 2026</div>
+    <div class="chips" data-role="chips"><span class="rg"><b>14</b>EUROPE</span><span class="rg"><b>5</b>MIDDLE EAST</span><span class="rg"><b>7</b>ASIA</span><span class="rg"><b>6</b>AMERICAS</span><span class="rg"><b>4</b>AFRICA</span><span class="rg"><b>3</b>OCEANIA</span><span class="rg"><b>1</b>LATIN AMERICA</span></div>
+  </div>
+</header>
+<div id="date" data-role="date-band">
+  <div class="date-giant" data-role="giant-date">FRIDAY 27<br>NOVEMBER 2026</div>
+</div>
+<aside id="rail" data-role="rail">
+  <div class="rail-title">UTC</div>
+  <div class="rail-line"></div>
+  <div class="rail-item"><div class="rail-t">01:59</div><div class="rail-d">NZ final count published: coalition one seat short</div></div><div class="rail-item"><div class="rail-t">EARLY</div><div class="rail-d">EU summit ends in Brussels without a deal</div></div><div class="rail-item"><div class="rail-t">06:24</div><div class="rail-d">China stocks surge on the State Council&#x27;s call</div></div><div class="rail-item"><div class="rail-t">13:53</div><div class="rail-d">UK cyber incident takes benefit sites offline</div></div><div class="rail-item"><div class="rail-t">18:00</div><div class="rail-d">Wall Street closes early: S&amp;P 500 +1.60%</div></div><div class="rail-item"><div class="rail-t">23:00</div><div class="rail-d">Spain&#x27;s campaign ends; the country votes Sunday</div></div>
+</aside>
+<section id="leads" data-role="leads">
+  
+<article class="lead wide" data-role="lead-3">
+  <div class="lead-head">
+    <span class="lead-num">3</span>
+    <span class="lead-region">AMERICAS</span>
+    <span class="chip-day">FRIDAY</span>
+  </div>
+  <div class="lead-place" data-role="lead-place-3">NEW YORK</div>
+  <div class="lead-scene">
+<svg class="scene" data-role="scene-ny" width="414" height="74" viewBox="0 0 414 74">
+  <defs><linearGradient id="nysky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#101d33"/><stop offset="1" stop-color="#08101d"/>
+  </linearGradient></defs>
+  <rect width="414" height="74" fill="url(#nysky)"/>
+  <path d="M0 66 L414 62 L414 74 L0 74 Z" fill="#0a1524"/>
+  <rect x="10" y="30" width="112" height="36" fill="#152441" stroke="#2a3d5e" stroke-width="0.7"/><polygon points="10,30 66,12 122,30" fill="#1b2c4c" stroke="#2a3d5e" stroke-width="0.7"/><rect x="16" y="36" width="100" height="6" fill="#08101d"/><rect x="20" y="48" width="8" height="10" fill="#24395c"/><rect x="33" y="48" width="8" height="10" fill="#24395c"/><rect x="46" y="48" width="8" height="10" fill="#24395c"/><rect x="59" y="48" width="8" height="10" fill="#24395c"/><rect x="72" y="48" width="8" height="10" fill="#24395c"/><rect x="85" y="48" width="8" height="10" fill="#24395c"/><rect x="98" y="48" width="8" height="10" fill="#24395c"/><rect x="111" y="48" width="8" height="10" fill="#24395c"/><rect x="52" y="50" width="20" height="16" fill="#08101d" stroke="#d8a94a" stroke-width="0.6"/>
+  <rect x="139.0" y="62.6" width="21.5" height="3.4" fill="#1d2f4d" opacity="0.50"/><rect x="163.0" y="59.9" width="21.5" height="6.1" fill="#1d2f4d" opacity="0.55"/><rect x="187.0" y="61.2" width="21.5" height="4.8" fill="#1d2f4d" opacity="0.59"/><rect x="211.0" y="57.2" width="21.5" height="8.8" fill="#1d2f4d" opacity="0.64"/><rect x="235.0" y="54.4" width="21.5" height="11.6" fill="#1d2f4d" opacity="0.68"/><rect x="259.0" y="55.8" width="21.5" height="10.2" fill="#1d2f4d" opacity="0.72"/><rect x="283.0" y="51.0" width="21.5" height="15.0" fill="#1d2f4d" opacity="0.77"/><rect x="307.0" y="48.3" width="21.5" height="17.7" fill="#1d2f4d" opacity="0.81"/><rect x="331.0" y="45.6" width="21.5" height="20.4" fill="#1d2f4d" opacity="0.86"/><rect x="355.0" y="41.5" width="21.5" height="24.5" fill="#1d2f4d" opacity="0.91"/><rect x="379.0" y="38.8" width="21.5" height="27.2" fill="#d8a94a" opacity="0.95"/>
+  <polyline points="150.0,62.6 174.0,59.9 198.0,61.2 222.0,57.2 246.0,54.4 270.0,55.8 294.0,51.0 318.0,48.3 342.0,45.6 366.0,41.5 390.0,38.8" fill="none" stroke="#d8a94a" stroke-width="2"
+            stroke-linejoin="round" stroke-linecap="round"/>
+  ['<rect x="138" y="4" width="86" height="11" fill="#08101d" stroke="#d8a94a" stroke-width="0.6"/><text x="181" y="12.3" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="6.8" fill="#d8a94a">DOW +1.18</text>', '<rect x="228" y="4" width="86" height="11" fill="#08101d" stroke="#d8a94a" stroke-width="0.6"/><text x="271" y="12.3" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="6.8" fill="#d8a94a">S&P +1.60</text>', '<rect x="318" y="4" width="86" height="11" fill="#08101d" stroke="#d8a94a" stroke-width="0.6"/><text x="361" y="12.3" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="6.8" fill="#d8a94a">NDQ +2.31</text>']
+</svg></div>
+  <h2 class="lead-headline" data-role="lead-headline-3">Wall Street caps its best week since April 2025</h2>
+  <p class="lead-dek" data-role="lead-dek-3">Dow +1.18% to 50,774.94, S&amp;P 500 +1.60% to 7,297.49, Nasdaq +2.31% to 24,129.50 in a shortened Black Friday session. The week: S&amp;P +5.6%, Nasdaq +6.7%. Nvidia closes +0.8% at $150.49 after an intraday 3% dip.</p>
+</article>
+  
+<article class="lead" data-role="lead-1">
+  <div class="lead-head">
+    <span class="lead-num">1</span>
+    <span class="lead-region">MIDDLE EAST</span>
+    <span class="chip-day">FRIDAY</span>
+  </div>
+  <div class="lead-place" data-role="lead-place-1">GULF OF OMAN</div>
+  <div class="lead-scene">
+<svg class="scene" data-role="scene-gulf" width="245" height="74"
+     viewBox="0 0 245 96" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0a1524"/><stop offset="0.62" stop-color="#152441"/>
+    <stop offset="1" stop-color="#2a3d5e"/></linearGradient></defs>
+  <rect width="245" height="66" fill="url(#gsky)"/>
+  <circle cx="211" cy="24" r="7" fill="#e9d9b4" opacity="0.7"/>
+  <rect y="64" width="245" height="32" fill="#0a1826"/>
+  <path d="M0 66 Q122.5 62 245 66" fill="none" stroke="#22405f" stroke-width="0.9" opacity="0.65"/><path d="M0 73 Q122.5 69 245 73" fill="none" stroke="#22405f" stroke-width="0.9" opacity="0.54"/><path d="M0 80 Q122.5 76 245 80" fill="none" stroke="#22405f" stroke-width="0.9" opacity="0.43"/><path d="M0 87 Q122.5 83 245 87" fill="none" stroke="#22405f" stroke-width="0.9" opacity="0.32"/>
+  <path d="M84 78 L91 88 L176 88 L183 78 Z" fill="#1c2c47" stroke="#3c5478" stroke-width="0.7"/>
+  <rect x="98" y="68" width="66" height="11" fill="#22344f"/>
+  <rect x="104" y="57" width="7" height="12" fill="#2b4062"/>
+  <rect x="115" y="60" width="40" height="9" fill="#26395a"/>
+  <rect x="157" y="50" width="12" height="19" fill="#31496d"/>
+  <rect x="159" y="53" width="7" height="4" fill="#d8a94a" opacity="0.85"/>
+  <rect x="160" y="43" width="4" height="8" fill="#3a5379"/>
+  <circle cx="162" cy="40" r="3.4" fill="#4a5f7d" opacity="0.5"/>
+  <circle cx="165" cy="35" r="4" fill="#4a5f7d" opacity="0.3"/>
+  <rect x="126" y="63" width="3.5" height="5" fill="#0e1a2b"/>
+  <rect x="135" y="63" width="3.5" height="5" fill="#0e1a2b"/>
+  <rect x="144" y="63" width="3.5" height="5" fill="#0e1a2b"/>
+  <g opacity="0.9">
+    <path d="M196 82 L203 88 L230 88 L236 82 Z" fill="#132238"/>
+    <rect x="208" y="77" width="14" height="6" fill="#1a2c46"/>
+    <rect x="213" y="70" width="4" height="8" fill="#1a2c46"/>
+    <line x1="215" y1="70" x2="215" y2="63" stroke="#2c4467" stroke-width="0.9"/>
+  </g>
+  <text x="6" y="10" font-family="DejaVu Sans Mono,monospace" font-size="6.4"
+        fill="#d8a94a" letter-spacing="0.5">M/V PACIFIC ARCHER</text>
+</svg></div>
+  <h2 class="lead-headline" data-role="lead-headline-1">US disables blockade runner Pacific Archer</h2>
+  <p class="lead-dek" data-role="lead-dek-1">US forces disable the Palau-flagged carrier running the Bandar Abbas blockade: the sixth ship since July, 158 redirected.</p>
+</article>
+  
+<article class="lead" data-role="lead-5">
+  <div class="lead-head">
+    <span class="lead-num">5</span>
+    <span class="lead-region">OCEANIA</span>
+    <span class="chip-day">FRIDAY FINAL COUNT</span>
+  </div>
+  <div class="lead-place" data-role="lead-place-5">WELLINGTON</div>
+  <div class="lead-scene">
+<svg class="scene" data-role="scene-nz" width="245" height="74"
+     viewBox="0 0 245 96" preserveAspectRatio="xMidYMid slice">
+  <rect width="245" height="96" fill="#08101d"/>
+  <path d="M6 90 A 79 79 0 0 1 239 90" fill="none"
+        stroke="#1e2f4a" stroke-width="0.7"/>
+  <circle cx="52.5" cy="90.0" r="2.2" fill="#d8a94a"/><circle cx="52.5" cy="88.3" r="2.2" fill="#d8a94a"/><circle cx="52.6" cy="86.6" r="2.2" fill="#d8a94a"/><circle cx="52.7" cy="84.9" r="2.2" fill="#d8a94a"/><circle cx="52.8" cy="83.2" r="2.2" fill="#d8a94a"/><circle cx="53.0" cy="81.5" r="2.2" fill="#d8a94a"/><circle cx="53.2" cy="79.8" r="2.2" fill="#d8a94a"/><circle cx="53.5" cy="78.1" r="2.2" fill="#d8a94a"/><circle cx="53.8" cy="76.4" r="2.2" fill="#d8a94a"/><circle cx="54.2" cy="74.8" r="2.2" fill="#d8a94a"/><circle cx="54.6" cy="73.1" r="2.2" fill="#d8a94a"/><circle cx="55.0" cy="71.5" r="2.2" fill="#d8a94a"/><circle cx="55.5" cy="69.8" r="2.2" fill="#d8a94a"/><circle cx="56.0" cy="68.2" r="2.2" fill="#d8a94a"/><circle cx="56.5" cy="66.6" r="2.2" fill="#d8a94a"/><circle cx="57.1" cy="65.0" r="2.2" fill="#d8a94a"/><circle cx="57.7" cy="63.4" r="2.2" fill="#d8a94a"/><circle cx="58.4" cy="61.8" r="2.2" fill="#d8a94a"/><circle cx="59.1" cy="60.3" r="2.2" fill="#d8a94a"/><circle cx="59.9" cy="58.8" r="2.2" fill="#d8a94a"/><circle cx="60.6" cy="57.2" r="2.2" fill="#d8a94a"/><circle cx="61.5" cy="55.7" r="2.2" fill="#d8a94a"/><circle cx="62.3" cy="54.3" r="2.2" fill="#d8a94a"/><circle cx="63.2" cy="52.8" r="2.2" fill="#d8a94a"/><circle cx="64.1" cy="51.4" r="2.2" fill="#d8a94a"/><circle cx="65.1" cy="50.0" r="2.2" fill="#d8a94a"/><circle cx="66.1" cy="48.6" r="2.2" fill="#d8a94a"/><circle cx="67.1" cy="47.2" r="2.2" fill="#d8a94a"/><circle cx="68.2" cy="45.9" r="2.2" fill="#d8a94a"/><circle cx="69.2" cy="44.6" r="2.2" fill="#d8a94a"/><circle cx="70.4" cy="43.3" r="2.2" fill="#d8a94a"/><circle cx="71.5" cy="42.0" r="2.2" fill="#d8a94a"/><circle cx="72.7" cy="40.8" r="2.2" fill="#d8a94a"/><circle cx="73.9" cy="39.6" r="2.2" fill="#d8a94a"/><circle cx="75.2" cy="38.4" r="2.2" fill="#d8a94a"/><circle cx="76.4" cy="37.3" r="2.2" fill="#d8a94a"/><circle cx="77.7" cy="36.2" r="2.2" fill="#d8a94a"/><circle cx="79.0" cy="35.1" r="2.2" fill="#d8a94a"/><circle cx="80.4" cy="34.1" r="2.2" fill="#d8a94a"/><circle cx="81.8" cy="33.1" r="2.2" fill="#d8a94a"/><circle cx="83.2" cy="32.1" r="2.2" fill="#d8a94a"/><circle cx="84.6" cy="31.2" r="2.2" fill="#d8a94a"/><circle cx="86.0" cy="30.2" r="2.2" fill="#d8a94a"/><circle cx="87.5" cy="29.4" r="2.2" fill="#d8a94a"/><circle cx="89.0" cy="28.5" r="2.2" fill="#d8a94a"/><circle cx="90.5" cy="27.7" r="2.2" fill="#d8a94a"/><circle cx="92.0" cy="27.0" r="2.2" fill="#d8a94a"/><circle cx="93.6" cy="26.3" r="2.2" fill="#d8a94a"/><circle cx="95.1" cy="25.6" r="2.2" fill="#d8a94a"/><circle cx="96.7" cy="24.9" r="2.2" fill="#d8a94a"/><circle cx="98.3" cy="24.3" r="2.2" fill="#d8a94a"/><circle cx="99.9" cy="23.7" r="2.2" fill="#d8a94a"/><circle cx="101.5" cy="23.2" r="2.2" fill="#d8a94a"/><circle cx="103.2" cy="22.7" r="2.2" fill="#d8a94a"/><circle cx="104.8" cy="22.3" r="2.2" fill="#d8a94a"/><circle cx="106.4" cy="21.9" r="2.2" fill="#d8a94a"/><circle cx="108.1" cy="21.5" r="2.2" fill="#d8a94a"/><circle cx="109.8" cy="21.2" r="2.2" fill="#d8a94a"/><circle cx="111.5" cy="20.9" r="2.2" fill="#d8a94a"/><circle cx="113.2" cy="20.6" r="2.2" fill="#d8a94a"/><circle cx="114.8" cy="20.4" r="2.2" fill="#d8a94a"/><circle cx="116.5" cy="20.3" r="2.2" fill="#d8a94a"/><circle cx="118.2" cy="20.1" r="2.2" fill="#d8a94a"/><circle cx="119.9" cy="20.0" r="2.2" fill="#d8a94a"/><circle cx="121.6" cy="20.0" r="2.2" fill="#d8a94a"/><circle cx="123.4" cy="20.0" r="3.0" fill="none" stroke="#e0655d" stroke-width="1.5"/><circle cx="125.1" cy="20.0" r="2.2" fill="#2a3d5e"/><circle cx="126.8" cy="20.1" r="2.2" fill="#2a3d5e"/><circle cx="128.5" cy="20.3" r="2.2" fill="#2a3d5e"/><circle cx="130.2" cy="20.4" r="2.2" fill="#2a3d5e"/><circle cx="131.8" cy="20.6" r="2.2" fill="#2a3d5e"/><circle cx="133.5" cy="20.9" r="2.2" fill="#2a3d5e"/><circle cx="135.2" cy="21.2" r="2.2" fill="#2a3d5e"/><circle cx="136.9" cy="21.5" r="2.2" fill="#2a3d5e"/><circle cx="138.6" cy="21.9" r="2.2" fill="#2a3d5e"/><circle cx="140.2" cy="22.3" r="2.2" fill="#2a3d5e"/><circle cx="141.8" cy="22.7" r="2.2" fill="#2a3d5e"/><circle cx="143.5" cy="23.2" r="2.2" fill="#2a3d5e"/><circle cx="145.1" cy="23.7" r="2.2" fill="#2a3d5e"/><circle cx="146.7" cy="24.3" r="2.2" fill="#2a3d5e"/><circle cx="148.3" cy="24.9" r="2.2" fill="#2a3d5e"/><circle cx="149.9" cy="25.6" r="2.2" fill="#2a3d5e"/><circle cx="151.4" cy="26.3" r="2.2" fill="#2a3d5e"/><circle cx="153.0" cy="27.0" r="2.2" fill="#2a3d5e"/><circle cx="154.5" cy="27.7" r="2.2" fill="#2a3d5e"/><circle cx="156.0" cy="28.5" r="2.2" fill="#2a3d5e"/><circle cx="157.5" cy="29.4" r="2.2" fill="#2a3d5e"/><circle cx="159.0" cy="30.2" r="2.2" fill="#2a3d5e"/><circle cx="160.4" cy="31.2" r="2.2" fill="#2a3d5e"/><circle cx="161.8" cy="32.1" r="2.2" fill="#2a3d5e"/><circle cx="163.2" cy="33.1" r="2.2" fill="#2a3d5e"/><circle cx="164.6" cy="34.1" r="2.2" fill="#2a3d5e"/><circle cx="166.0" cy="35.1" r="2.2" fill="#2a3d5e"/><circle cx="167.3" cy="36.2" r="2.2" fill="#2a3d5e"/><circle cx="168.6" cy="37.3" r="2.2" fill="#2a3d5e"/><circle cx="169.8" cy="38.4" r="2.2" fill="#2a3d5e"/><circle cx="171.1" cy="39.6" r="2.2" fill="#2a3d5e"/><circle cx="172.3" cy="40.8" r="2.2" fill="#2a3d5e"/><circle cx="173.5" cy="42.0" r="2.2" fill="#2a3d5e"/><circle cx="174.6" cy="43.3" r="2.2" fill="#2a3d5e"/><circle cx="175.8" cy="44.6" r="2.2" fill="#2a3d5e"/><circle cx="176.8" cy="45.9" r="2.2" fill="#2a3d5e"/><circle cx="177.9" cy="47.2" r="2.2" fill="#2a3d5e"/><circle cx="178.9" cy="48.6" r="2.2" fill="#2a3d5e"/><circle cx="179.9" cy="50.0" r="2.2" fill="#2a3d5e"/><circle cx="180.9" cy="51.4" r="2.2" fill="#2a3d5e"/><circle cx="181.8" cy="52.8" r="2.2" fill="#2a3d5e"/><circle cx="182.7" cy="54.3" r="2.2" fill="#2a3d5e"/><circle cx="183.5" cy="55.7" r="2.2" fill="#2a3d5e"/><circle cx="184.4" cy="57.2" r="2.2" fill="#2a3d5e"/><circle cx="185.1" cy="58.8" r="2.2" fill="#2a3d5e"/><circle cx="185.9" cy="60.3" r="2.2" fill="#2a3d5e"/><circle cx="186.6" cy="61.8" r="2.2" fill="#2a3d5e"/><circle cx="187.3" cy="63.4" r="2.2" fill="#2a3d5e"/><circle cx="187.9" cy="65.0" r="2.2" fill="#2a3d5e"/><circle cx="188.5" cy="66.6" r="2.2" fill="#2a3d5e"/><circle cx="189.0" cy="68.2" r="2.2" fill="#2a3d5e"/><circle cx="189.5" cy="69.8" r="2.2" fill="#2a3d5e"/><circle cx="190.0" cy="71.5" r="2.2" fill="#2a3d5e"/><circle cx="190.4" cy="73.1" r="2.2" fill="#2a3d5e"/><circle cx="190.8" cy="74.8" r="2.2" fill="#2a3d5e"/><circle cx="191.2" cy="76.4" r="2.2" fill="#2a3d5e"/><circle cx="191.5" cy="78.1" r="2.2" fill="#2a3d5e"/><circle cx="191.8" cy="79.8" r="2.2" fill="#2a3d5e"/><circle cx="192.0" cy="81.5" r="2.2" fill="#2a3d5e"/><circle cx="192.2" cy="83.2" r="2.2" fill="#2a3d5e"/><circle cx="192.3" cy="84.9" r="2.2" fill="#2a3d5e"/><circle cx="192.4" cy="86.6" r="2.2" fill="#2a3d5e"/><circle cx="192.5" cy="88.3" r="2.2" fill="#2a3d5e"/><circle cx="192.5" cy="90.0" r="2.2" fill="#2a3d5e"/>
+  <text x="6" y="10" font-family="DejaVu Sans Mono,monospace"
+        font-size="6.4" fill="#d8a94a" letter-spacing="0.4">65 OF 130 &middot; 66 NEEDED</text>
+  <text x="239" y="10" text-anchor="end" font-family="DejaVu Sans Mono,monospace"
+        font-size="6.4" fill="#e0655d" letter-spacing="0.4">ONE SEAT SHORT</text>
+</svg></div>
+  <h2 class="lead-headline" data-role="lead-headline-5">Coalition falls one seat short</h2>
+  <p class="lead-dek" data-role="lead-dek-5">The final count leaves the governing coalition on 65 of 130 seats, one short of the 66 needed. The Opportunity Party, new to parliament with 7 seats, holds the balance and has not chosen a side.</p>
+</article>
+</section>
+<section id="numbers" data-role="numbers">
+  <div class="np-title">THE DAY<br>IN NUMBERS</div>
+  <div class="np-rule"></div>
+  <div class="stat"><div class="stat-v">65/130</div><div class="stat-c">NZ coalition seats; 66 needed</div></div><div class="stat"><div class="stat-v">+2.31%</div><div class="stat-c">Nasdaq&#x27;s Friday close, capping a +6.7% week</div></div><div class="stat"><div class="stat-v">155</div><div class="stat-c">drones Russia fired overnight; 110 downed</div></div><div class="stat"><div class="stat-v">123</div><div class="stat-c">deaths in the Kenyan cult verdict</div></div><div class="stat"><div class="stat-v">12,021</div><div class="stat-c">confirmed Ebola cases in DR Congo (5,904 deaths)</div></div><div class="stat"><div class="stat-v">$8.8bn</div><div class="stat-c">US Thanksgiving online sales, +5.1% on the year</div></div>
+</section>
+<section id="grid" data-role="grid">
+  
+<article class="tile" data-role="tile-2">
+  <div class="tile-top"><span class="tile-num">2</span><span class="chip-day chip-thu">OPENED THU - COLLAPSED FRI</span></div>
+  <div class="tile-place">BRUSSELS</div>
+  <h3 class="tile-h" data-role="tile-h-2">Summit collapses without a deal</h3>
+  <p class="tile-d" data-role="tile-d-2">After 12+ hours the summit ends early Friday with no deal on the 2028-2034 budget or Ukraine financing.</p>
+</article>
+<article class="tile" data-role="tile-4">
+  <div class="tile-top"><span class="tile-num">4</span><span class="chip-day">FRIDAY</span></div>
+  <div class="tile-place">SHANGHAI</div>
+  <h3 class="tile-h" data-role="tile-h-4">China stocks leap 4.2%, best in two years</h3>
+  <p class="tile-d" data-role="tile-d-4">The CSI 300 jumps 4.2% after a State Council meeting under Li Qiang urges state-backed investment; a chip index soars 17.6%.</p>
+</article>
+<article class="tile" data-role="tile-6">
+  <div class="tile-top"><span class="tile-num">6</span><span class="chip-day">OVERNIGHT, REPORTED FRI</span></div>
+  <div class="tile-place">UKRAINE</div>
+  <h3 class="tile-h" data-role="tile-h-6">155 drones; Zelensky warns of a bigger strike</h3>
+  <p class="tile-d" data-role="tile-d-6">83 jet-powered Shaheds; defences down 110 and strikes hit 27 locations. Estonia warns; NATO jets scramble.</p>
+</article>
+<article class="tile" data-role="tile-7">
+  <div class="tile-top"><span class="tile-num">7</span><span class="chip-day chip-thu">THURSDAY 26 NOV</span></div>
+  <div class="tile-place">GAZA</div>
+  <h3 class="tile-h" data-role="tile-h-7">Ten killed; third senior Hamas figure</h3>
+  <p class="tile-d" data-role="tile-d-7">Strikes kill 10 Palestinians, hospital officials say, including Khaled Abu Nada in Deir al-Balah, the third senior figure since Tuesday.</p>
+</article>
+<article class="tile" data-role="tile-8">
+  <div class="tile-top"><span class="tile-num">8</span><span class="chip-day">FRIDAY VERDICT</span></div>
+  <div class="tile-place">MOMBASA</div>
+  <h3 class="tile-h" data-role="tile-h-8">Cult leader guilty over 123 deaths</h3>
+  <p class="tile-d" data-role="tile-d-8">A Kenyan court finds Paul Mackenzie guilty of the manslaughter of 123 followers told to starve themselves to meet Jesus.</p>
+</article>
+<article class="tile" data-role="tile-9">
+  <div class="tile-top"><span class="tile-num">9</span><span class="chip-day">FRIDAY</span></div>
+  <div class="tile-place">OTTAWA</div>
+  <h3 class="tile-h" data-role="tile-h-9">Top court upholds Quebec&#x27;s Bill 21</h3>
+  <p class="tile-d" data-role="tile-d-9">Canada&#x27;s Supreme Court upholds the ban on religious symbols for public servants; rights groups warn it targets minorities.</p>
+</article>
+<article class="tile" data-role="tile-10">
+  <div class="tile-top"><span class="tile-num">10</span><span class="chip-day">FRIDAY REPORT</span></div>
+  <div class="tile-place">GENEVA / UN</div>
+  <h3 class="tile-h" data-role="tile-h-10">UN names 16 hunger hotspots</h3>
+  <p class="tile-d" data-role="tile-d-10">FAO and WFP warn food insecurity will worsen in 16 hotspots through May, with famine risk in parts of Sudan and South Sudan.</p>
+</article>
+<article class="tile" data-role="tile-11">
+  <div class="tile-top"><span class="tile-num">11</span><span class="chip-day chip-thu">THURSDAY 26 NOV DATA</span></div>
+  <div class="tile-place">DR CONGO</div>
+  <h3 class="tile-h" data-role="tile-h-11">Ebola passes 12,000 cases</h3>
+  <p class="tile-d" data-role="tile-d-11">12,021 confirmed infections and 5,904 deaths in Thursday&#x27;s ministry data, while fighting in Ituri forces responders out of the field.</p>
+</article>
+<article class="tile" data-role="tile-12">
+  <div class="tile-top"><span class="tile-num">12</span><span class="chip-day">FRIDAY</span></div>
+  <div class="tile-place">MADRID</div>
+  <h3 class="tile-h" data-role="tile-h-12">Campaign ends; Spain votes Sunday</h3>
+  <p class="tile-d" data-role="tile-d-12">The Socialists vow to defy the polls: PP 29.5%, PSOE 27.2% in the final poll. Vox could enter government for the first time since Franco.</p>
+</article>
+<article class="tile" data-role="tile-13">
+  <div class="tile-top"><span class="tile-num">13</span><span class="chip-day">FRIDAY</span></div>
+  <div class="tile-place">KARACHI</div>
+  <h3 class="tile-h" data-role="tile-h-13">Collapse toll rises to seven</h3>
+  <p class="tile-d" data-role="tile-d-13">Rescuers pull more bodies from the Baloch Colony building collapse; the toll reaches seven, with 14 still missing.</p>
+</article>
+<article class="tile" data-role="tile-14">
+  <div class="tile-top"><span class="tile-num">14</span><span class="chip-day chip-thu">THURSDAY-FRIDAY</span></div>
+  <div class="tile-place">US EAST COAST</div>
+  <h3 class="tile-h" data-role="tile-h-14">Thanksgiving storm cuts power to 800,000</h3>
+  <p class="tile-d" data-role="tile-d-14">70 mph winds and flooding cut power to more than 800,000 customers; 1,700 flights are delayed and 400 cancelled.</p>
+</article>
+<article class="tile" data-role="tile-15">
+  <div class="tile-top"><span class="tile-num">15</span><span class="chip-day chip-thu">ANNOUNCED THU 26 NOV</span></div>
+  <div class="tile-place">SERANG</div>
+  <h3 class="tile-h" data-role="tile-h-15">Compensation set for the 26 families</h3>
+  <p class="tile-d" data-role="tile-d-15">Families of the 26 Cikande fire dead get at least Rp253m (~$14,000) each through BPJS. A worker says the alarm failed two months earlier.</p>
+</article>
+</section>
+<section id="mapwrap" data-role="mapwrap">
+  <div class="sec-head" data-role="map-head">THE WORLD, 15 PINS &mdash; NUMBERS AS STORIES</div>
+  <svg id="map" data-role="map" width="288" height="178" viewBox="0 0 288 178">
+    <rect width="288" height="178" fill="#0a1727" stroke="#d8a94a" stroke-width="0.8"/>
+    <g stroke="#1b2c46" stroke-width="0.4" opacity="0.7">
+      <line x1="0" y1="20" x2="288" y2="20"/><line x1="0" y1="44" x2="288" y2="44"/><line x1="0" y1="68" x2="288" y2="68"/><line x1="0" y1="92" x2="288" y2="92"/><line x1="0" y1="116" x2="288" y2="116"/><line x1="0" y1="140" x2="288" y2="140"/><line x1="0" y1="164" x2="288" y2="164"/>
+      <line x1="24" y1="0" x2="24" y2="178"/><line x1="56" y1="0" x2="56" y2="178"/><line x1="88" y1="0" x2="88" y2="178"/><line x1="120" y1="0" x2="120" y2="178"/><line x1="152" y1="0" x2="152" y2="178"/><line x1="184" y1="0" x2="184" y2="178"/><line x1="216" y1="0" x2="216" y2="178"/><line x1="248" y1="0" x2="248" y2="178"/><line x1="280" y1="0" x2="280" y2="178"/>
+    </g>
+    <path d="M20 52 L38 44 L58 48 L66 60 L60 74 L44 78 L30 72 L22 62 ZM46 86 L58 84 L64 96 L60 112 L52 126 L44 118 L42 100 ZM64 120 L76 116 L82 128 L80 150 L72 164 L64 158 L62 138 ZM108 46 L124 42 L132 52 L130 66 L120 76 L112 70 L106 58 ZM112 76 L126 74 L134 88 L132 108 L122 122 L112 116 L108 96 ZM132 40 L158 34 L176 40 L182 52 L172 62 L154 64 L138 58 ZM158 66 L172 64 L180 74 L176 88 L164 92 L156 82 ZM182 118 L194 114 L200 124 L196 136 L186 138 L180 128 ZM186 60 L196 58 L200 66 L196 74 L188 72 Z" fill="#16283f" stroke="#2e4668" stroke-width="0.5"/>
+    <line x1="192.3" y1="68.8" x2="188.7" y2="69.0" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="192.3" cy="68.8" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-1"><circle cx="188.7" cy="69.0" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="188.7" y="71.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">1</text></g><line x1="151.4" y1="42.8" x2="152.2" y2="41.5" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="151.4" cy="42.8" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-2"><circle cx="152.2" cy="41.5" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="152.2" y="44.1" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">2</text></g><line x1="90.4" y1="52.8" x2="96.5" y2="60.6" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="90.4" cy="52.8" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-3"><circle cx="96.5" cy="60.6" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="96.5" y="63.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">3</text></g><g class="pin" data-role="pin-4"><circle cx="242.5" cy="62.2" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="242.5" y="64.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">4</text></g><line x1="284.0" y1="133.8" x2="280.0" y2="133.8" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="284.0" cy="133.8" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-5"><circle cx="280.0" cy="133.8" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="280.0" y="136.4" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">5</text></g><g class="pin" data-role="pin-6"><circle cx="172.1" cy="44.6" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="172.1" y="47.2" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">6</text></g><g class="pin" data-role="pin-7"><circle cx="174.8" cy="61.9" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="174.8" y="64.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">7</text></g><g class="pin" data-role="pin-8"><circle cx="179.9" cy="97.0" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="179.9" y="99.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">8</text></g><line x1="89.1" y1="48.2" x2="88.7" y2="41.1" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="89.1" cy="48.2" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-9"><circle cx="88.7" cy="41.1" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="88.7" y="43.7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">9</text></g><g class="pin" data-role="pin-10"><circle cx="173.3" cy="77.7" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="173.3" y="80.3" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">10</text></g><g class="pin" data-role="pin-11"><circle cx="164.9" cy="95.9" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="164.9" y="98.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">11</text></g><line x1="145.1" y1="53.1" x2="144.3" y2="54.4" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="145.1" cy="53.1" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-12"><circle cx="144.3" cy="54.4" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="144.3" y="57.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">12</text></g><line x1="200.1" y1="68.4" x2="203.8" y2="68.2" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="200.1" cy="68.4" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-13"><circle cx="203.8" cy="68.2" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="203.8" y="70.8" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">13</text></g><line x1="88.1" y1="55.5" x2="82.5" y2="54.8" stroke="#d8a94a" stroke-width="0.6" opacity="0.7"/><circle cx="88.1" cy="55.5" r="1.1" fill="#d8a94a"/><g class="pin" data-role="pin-14"><circle cx="82.5" cy="54.8" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="82.5" y="57.4" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">14</text></g><g class="pin" data-role="pin-15"><circle cx="230.5" cy="99.0" r="6.5" fill="#d8a94a" stroke="#0d1526" stroke-width="1"/><text x="230.5" y="101.6" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="7.5" font-weight="bold" fill="#0d1526">15</text></g>
+  </svg>
+</section>
+<section id="briefs" data-role="briefs">
+  <div class="sec-head" data-role="briefs-head">ALSO &mdash; 25 MORE STORIES, ONE LINE EACH</div>
+  <div class="briefs-cols" data-role="briefs-cols"><div class="brief" data-role="brief-16"><span class="b-num">16</span><span class="b-place">LONDON</span> <span class="b-text">A cyber incident takes UK benefit and pension sites offline.</span></div><div class="brief" data-role="brief-17"><span class="b-num">17</span><span class="b-place">BERLIN</span> <span class="b-text">The Bundestag passes the EUR 556bn 2027 budget, 317-260, with about EUR 210bn of new borrowing.</span></div><div class="brief" data-role="brief-18"><span class="b-num">18</span><span class="b-place">TAIPEI</span> <span class="b-text">A Beijing critic makes the mayoral race a cliffhanger as campaigning closes.</span></div><div class="brief" data-role="brief-19"><span class="b-num">19</span><span class="b-place">SEOUL</span> <span class="b-text">Six North Korean fishermen found adrift are returned home; one stays in the South.</span></div><div class="brief" data-role="brief-20"><span class="b-num">20</span><span class="b-place">WASHINGTON</span> <span class="b-text">Hackers breach a US Air Force cloud system; the incident is under investigation.</span></div><div class="brief" data-role="brief-21"><span class="b-num">21</span><span class="b-place">PARIS</span> <span class="b-text">S&amp;P cuts France&#x27;s credit-rating outlook to negative on the budget and the politics.</span></div><div class="brief" data-role="brief-22"><span class="b-num">22</span><span class="b-place">LONDON</span> <span class="b-text">UK net migration falls to 77,000, the lowest since 1997, from 204,000.</span></div><div class="brief" data-role="brief-23"><span class="b-num">23</span><span class="b-place">ANKARA</span> <span class="b-text">Erdogan completes Turkey&#x27;s ratification of the Mecca Joint Defence Agreement with Pakistan and Saudi Arabia.</span></div><div class="brief" data-role="brief-24"><span class="b-num">24</span><span class="b-place">CANARY IS.</span> <span class="b-text">Fourteen people are found dead on a migrant boat rescued off the Canaries.</span></div><div class="brief" data-role="brief-25"><span class="b-num">25</span><span class="b-place">MEXICO CITY</span> <span class="b-text">Mexico complains to Washington over the DEA&#x27;s trafficker tip line, calling it interference.</span></div><div class="brief" data-role="brief-26"><span class="b-num">26</span><span class="b-place">NEW YORK</span> <span class="b-text">Huang apologises to Nvidia, then defends his return as CEO; he testifies to the House on 1 December.</span></div><div class="brief" data-role="brief-27"><span class="b-num">27</span><span class="b-place">LUSAIL</span> <span class="b-text">Antonelli is fastest in Qatar Grand Prix practice, half a second clear of Russell.</span></div><div class="brief" data-role="brief-28"><span class="b-num">28</span><span class="b-place">MELBOURNE</span> <span class="b-text">North Melbourne win a third straight AFLW flag, beating Melbourne 44-18 in the rain.</span></div><div class="brief" data-role="brief-29"><span class="b-num">29</span><span class="b-place">KAMPALA</span> <span class="b-text">Uganda opens Africa&#x27;s first mRNA Ebola vaccine trial as the Congo outbreak grows.</span></div><div class="brief" data-role="brief-30"><span class="b-num">30</span><span class="b-place">CARACAS</span> <span class="b-text">Venezuela&#x27;s government weighs lifting restrictions on opposition politicians.</span></div><div class="brief" data-role="brief-31"><span class="b-num">31</span><span class="b-place">HORMUZ</span> <span class="b-text">The IRGC says a ship on an &quot;unauthorised&quot; route hit its mines; not independently confirmed.</span> <span class="chip-day">CLAIM / UNCONFIRMED</span></div><div class="brief" data-role="brief-32"><span class="b-num">32</span><span class="b-place">TOKYO</span> <span class="b-text">Core inflation runs at 2.9% in November; the Nikkei jumps 2.11% to 58,712.</span></div><div class="brief" data-role="brief-33"><span class="b-num">33</span><span class="b-place">BELGRADE</span> <span class="b-text">Students pick chemist Saicic as their candidate for president in the 27 December vote.</span></div><div class="brief" data-role="brief-34"><span class="b-num">34</span><span class="b-place">MARSEILLE</span> <span class="b-text">UEFA and police open inquiries after Levski Sofia and Marseille fans clash; five in hospital.</span></div><div class="brief" data-role="brief-35"><span class="b-num">35</span><span class="b-place">WALLDORF</span> <span class="b-text">SAP weighs 10,000+ job cuts in an AI restructuring, Bloomberg reports.</span></div><div class="brief" data-role="brief-36"><span class="b-num">36</span><span class="b-place">NORWAY</span> <span class="b-text">Norse Atlantic airline files for bankruptcy.</span></div><div class="brief" data-role="brief-37"><span class="b-num">37</span><span class="b-place">MARIANA TRENCH</span> <span class="b-text">Scientists find the deepest explosive volcanic eruption on record, 6.5 km down.</span></div><div class="brief" data-role="brief-38"><span class="b-num">38</span><span class="b-place">PARIS</span> <span class="b-text">A court orders Gerard Depardieu to stand trial over a 2018 rape allegation; he denies it.</span></div><div class="brief" data-role="brief-39"><span class="b-num">39</span><span class="b-place">HONG KONG</span> <span class="b-text">The city marks the tower-fire anniversary with flowers and prayers for the 168 dead.</span></div><div class="brief" data-role="brief-40"><span class="b-num">40</span><span class="b-place">GENEVA</span> <span class="b-text">Chess: Gukesh and Sindarov draw Game 3 of their Berlin match, level at 1.5-1.5.</span></div></div>
+</section>
+<footer id="datecheck" data-role="datecheck">
+  <div class="dc-head" data-role="dc-head">DATE CHECK &mdash; OTHER DAYS' NEWS, HELD OUT</div>
+  <div class="dc-body" data-role="dc-body"><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">Kuwait drone strike that killed two Italian Rheinmetall technicians</span><span class="dc-d">THURSDAY 26 Nov</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">Houthi strike on Saudi Aramco&#x27;s Jazan refinery, one Nepali worker killed</span><span class="dc-d">THURSDAY 26 Nov</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">Gaza&#x27;s ten dead</span><span class="dc-d">THURSDAY 26 Nov strikes (carried above, labelled)</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">DR Congo&#x27;s 12,021-case figure</span><span class="dc-d">THURSDAY 26 Nov ministry data (labelled)</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">Serang compensation</span><span class="dc-d">announced THURSDAY 26 Nov (labelled)</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">ICJ ruling that Myanmar committed genocide against the Rohingya</span><span class="dc-d">THU 19 Nov</span></div><div class="dc-row"><span class="dc-x">&mdash;</span><span class="dc-t">GTA VI sales claims</span><span class="dc-d">the launch was Thu 19 Nov</span></div></div>
+</footer><pre id="layout-report">pending</pre>
+<script>
+(function () {
+  var out = {roles: [], warnings: [], texts: []};
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-role]'));
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var r = el.getBoundingClientRect();
+    var role = el.getAttribute('data-role');
+    var rec = {role: role, x: +r.x.toFixed(1), y: +r.y.toFixed(1),
+               w: +r.width.toFixed(1), h: +r.height.toFixed(1)};
+    if (el.scrollWidth > el.clientWidth + 1) {
+      rec.overflowX = el.scrollWidth - el.clientWidth;
+      out.warnings.push(role + ': overflow-x ' + rec.overflowX);
+    }
+    if (el.scrollHeight > el.clientHeight + 1 && el.clientHeight > 0) {
+      rec.overflowY = el.scrollHeight - el.clientHeight;
+      out.warnings.push(role + ': overflow-y ' + rec.overflowY);
+    }
+    out.roles.push(rec);
+    var txt = (el.innerText || '').trim();
+    if (txt.length && el.children.length === 0) {
+      var cs = getComputedStyle(el);
+      out.texts.push({role: role, text: txt.slice(0, 60),
+                      fs: parseFloat(cs.fontSize),
+                      x: rec.x, y: rec.y, w: rec.w, h: rec.h});
+    }
+  }
+  var doc = document.documentElement;
+  var pg = document.getElementById('page').getBoundingClientRect();
+  out.page = {w: Math.round(pg.width), h: Math.round(pg.height),
+              scrollW: doc.scrollWidth, scrollH: doc.scrollHeight};
+  var nums = Array.prototype.slice
+    .call(document.querySelectorAll('.tile-num,.lead-num,.b-num'))
+    .map(function (n) { return parseInt(n.innerText, 10); })
+    .filter(function (n) { return !isNaN(n); });
+  out.numerals = nums.slice().sort(function (a, b) { return a - b; });
+  out.pinCount = document.querySelectorAll('.pin').length;
+  out.hasDate = document.body.innerText.replace(/\s+/g, ' ')
+    .indexOf('FRIDAY 27 NOVEMBER 2026') >= 0;
+  out.mastCount = (document.querySelector('[data-role="mast-strap"]') || {}).innerText || '';
+  document.getElementById('layout-report').textContent =
+    'LAYOUT_JSON_BEGIN' + JSON.stringify(out) + 'LAYOUT_JSON_END';
+})();
+</script>
+</div></body></html>
